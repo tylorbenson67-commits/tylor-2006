@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "id": "product-1",
+      "name": "Everyday Coffee Grinder",
+      "description": "A compact grinder for fresh coffee at home.",
+      "url": "",
+      "submittedBy": "Review Hotspots sample",
+      "date": "2026-01-18T00:00:00Z"
+    },
+    {
+      "id": "product-2",
+      "name": "TrailPack Backpack",
+      "description": "A durable backpack designed for weekend walks and daily commutes.",
+      "url": "",
+      "submittedBy": "Review Hotspots sample",
+      "date": "2026-01-12T00:00:00Z"
+    },
+    {
+      "id": "product-3",
+      "name": "Desklight LED Lamp",
+      "description": "An adjustable desk lamp with warm and cool lighting modes.",
+      "url": "",
+      "submittedBy": "Review Hotspots sample",
+      "date": "2026-01-05T00:00:00Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "sample-1",
+      "productId": "product-1",
+      "name": "Maya R.",
+      "rating": 5,
+      "title": "Professional from start to finish",
+      "text": "The grinder is easy to use, consistent, and simple to clean. I would happily recommend it.",
+      "recommended": true,
+      "date": "2026-01-18T00:00:00Z"
+    },
+    {
+      "id": "sample-2",
+      "productId": "product-3",
+      "name": "Daniel K.",
+      "rating": 5,
+      "title": "A genuinely useful desk light",
+      "text": "The light is bright without being harsh, and the adjustable arm makes it easy to position.",
+      "recommended": true,
+      "date": "2026-01-12T00:00:00Z"
+    },
+    {
+      "id": "sample-3",
+      "productId": "product-1",
+      "name": "Priya S.",
+      "rating": 4,
+      "title": "Quick and consistent",
+      "text": "The grind is consistent and the controls are straightforward. It could hold a little more coffee.",
+      "recommended": true,
+      "date": "2026-01-05T00:00:00Z"
+    },
+    {
+      "id": "sample-4",
+      "productId": "product-2",
+      "name": "Marcus T.",
+      "rating": 5,
+      "title": "Knowledgeable and reliable",
+      "text": "The backpack feels sturdy, fits my laptop, and has held up well during daily use.",
+      "recommended": true,
+      "date": "2025-12-28T00:00:00Z"
+    },
+    {
+      "id": "sample-5",
+      "productId": "product-2",
+      "name": "Elena G.",
+      "rating": 4,
+      "title": "Comfortable for daily use",
+      "text": "The straps are comfortable and there is enough space for my essentials. The outside pocket could be larger.",
+      "recommended": true,
+      "date": "2025-12-19T00:00:00Z"
+    },
+    {
+      "id": "sample-6",
+      "productId": "product-3",
+      "name": "Jordan L.",
+      "rating": 3,
+      "title": "Good light, slower setup",
+      "text": "The lamp itself is good quality, but the initial setup took longer than expected.",
+      "recommended": false,
+      "date": "2025-12-11T00:00:00Z"
+    }
+  ]
+}

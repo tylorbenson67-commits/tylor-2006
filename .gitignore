@@ -1,0 +1,5 @@
+.env
+data/store.json
+data/users.json
+data/uploads/
+node_modules/

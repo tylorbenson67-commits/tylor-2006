@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review Hotspots is a simple community reviews website where people can discover feedback and share their own experiences.">
+  <title>Review Hotspots | Real experiences, clearer choices</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Review Hotspots home">Review Hotspots</a>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#account">Log in</a>
+        <a href="register.html">Create account</a>
+        <a href="#products">Things</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#write-review">Write a review</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#write-review">Share your experience</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">COMMUNITY-POWERED FEEDBACK</p>
+          <h1>Good decisions start with real experiences.</h1>
+          <p class="hero-description">Discover honest feedback from people who have been there, then share your own experience with the community.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#reviews">Explore reviews</a>
+            <a class="button button-secondary" href="#write-review">Write a review</a>
+          </div>
+        </div>
+
+        <aside class="score-card" aria-label="Community rating summary">
+          <p class="card-label">COMMUNITY SCORE</p>
+          <div class="score-value">
+            <strong id="averageScore">4.3</strong>
+            <span>out of 5</span>
+          </div>
+          <div class="score-track" aria-hidden="true"><span id="scoreFill"></span></div>
+          <p class="score-label" id="scoreLabel">Good feedback from the community</p>
+          <dl class="score-stats">
+            <div>
+              <dt>Reviews</dt>
+              <dd id="totalReviews">6</dd>
+            </div>
+            <div>
+              <dt>Would recommend</dt>
+              <dd id="recommendRate">83%</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="auth-section" id="account">
+      <div class="container auth-grid">
+        <div class="auth-copy">
+          <p class="eyebrow">YOUR ACCOUNT</p>
+          <h2>Join the conversation</h2>
+          <p id="authStatus" role="status">Browsing as guest. Log in or create an account to post.</p>
+          <button class="button button-secondary" id="logoutButton" type="button" hidden>Log out</button>
+        </div>
+        <div class="auth-form-grid single-auth-form" id="guestAuthForms">
+          <form class="auth-form" id="loginForm">
+            <h3>Log in</h3>
+            <div class="field">
+              <label for="loginUsername">Username</label>
+              <input id="loginUsername" name="username" type="text" autocomplete="username" maxlength="30" required>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            </div>
+            <button class="button button-primary" type="submit">Log in</button>
+            <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+          </form>
+          <p class="form-note">New to Review Hotspots? <a href="register.html">Create an account</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">COMMUNITY THINGS</p>
+            <h2>Things people are talking about</h2>
+            <p>Browse places, products, services, experiences, and anything else shared by the community.</p>
+          </div>
+          <a class="button button-secondary" href="#add-product">Add something</a>
+        </div>
+        <p class="server-status" id="serverStatus" role="status">Checking shared server...</p>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-state" id="productEmpty" hidden>No things have been posted yet. Be the first to add one.</p>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-heading reviews-heading">
+          <div>
+            <p class="eyebrow">LATEST FEEDBACK</p>
+            <h2>What people are saying</h2>
+            <p>Read recent experiences and find the feedback that matters to you.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter reviews by rating">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="5" aria-pressed="false">5 stars</button>
+            <button class="filter-button" type="button" data-filter="4" aria-pressed="false">4 stars</button>
+            <button class="filter-button" type="button" data-filter="3" aria-pressed="false">3 stars</button>
+          </div>
+        </div>
+        <p class="results-count" id="resultsCount" aria-live="polite">Showing 6 reviews</p>
+        <div class="review-grid" id="reviewGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>No reviews match this rating yet. Try another filter or write the first review.</p>
+      </div>
+    </section>
+
+    <section class="product-form-section" id="add-product">
+      <div class="container product-form-grid">
+        <div class="product-form-copy">
+          <p class="eyebrow">POST SOMETHING</p>
+          <h2>Add something to the community</h2>
+          <p>Share a place, product, service, experience, or anything else you think others should know about.</p>
+        </div>
+        <div class="form-card">
+          <form id="productForm">
+            <div class="field">
+              <label for="productName">Name</label>
+              <input id="productName" name="name" type="text" maxlength="100" placeholder="e.g. City Museum, coffee grinder, or taxi service" required>
+            </div>
+            <div class="field">
+              <label for="productCategory">Type</label>
+              <select id="productCategory" name="category">
+                <option value="place">Place</option>
+                <option value="product" selected>Product</option>
+                <option value="service">Service</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="productDescription">Description</label>
+              <textarea id="productDescription" name="description" maxlength="500" rows="4" placeholder="What is it, and who is it for?" required></textarea>
+            </div>
+            <div class="field">
+              <label for="productLocation">Place name or address <span>(optional)</span></label>
+              <input id="productLocation" name="location" type="text" maxlength="200" placeholder="e.g. City Museum or 123 Main Street">
+            </div>
+            <div class="field">
+              <label for="productUrl">Website or link <span>(optional)</span></label>
+              <input id="productUrl" name="url" type="url" maxlength="200" placeholder="https://example.com">
+            </div>
+            <div class="field">
+              <label for="productPicture">Picture <span>(optional, JPG/PNG/WebP up to 2 MB)</span></label>
+              <input id="productPicture" name="picture" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <p class="form-note">Your submission will be posted under your account name.</p>
+            <button class="button button-primary submit-button" id="productSubmit" type="submit">Post</button>
+            <p class="form-status" id="productFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="write-section" id="write-review">
+      <div class="container write-grid">
+        <div class="write-copy">
+          <p class="eyebrow">YOUR TURN</p>
+          <h2>Share your experience</h2>
+          <p>Your feedback can help someone else make a confident choice. Tell us what happened, what stood out, and how we could improve.</p>
+          <ol class="steps-list">
+            <li><span>1</span><div><strong>Rate your experience</strong><p>Choose a rating from one to five.</p></div></li>
+            <li><span>2</span><div><strong>Tell your story</strong><p>Add a headline and a few useful details.</p></div></li>
+            <li><span>3</span><div><strong>Post to the community</strong><p>Your review appears for everyone using the shared server.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="form-card">
+          <form id="reviewForm">
+            <div class="field">
+              <label for="reviewProduct">Thing to review</label>
+              <input id="reviewProduct" name="productName" type="text" list="productSuggestions" maxlength="100" placeholder="e.g. Coffee grinder, hotel, plumber, or concert" required>
+              <datalist id="productSuggestions"></datalist>
+            </div>
+            <p class="form-note">Type anything you want to review, or choose a suggestion. Your review will be posted under your account name.</p>
+
+            <div class="field">
+              <label for="reviewLocation">Place or address <span>(optional)</span></label>
+              <input id="reviewLocation" name="location" type="text" maxlength="200" placeholder="e.g. City Museum or 123 Main Street">
+            </div>
+
+            <div class="field">
+              <label for="reviewRating">Your rating</label>
+              <select id="reviewRating" name="rating" required>
+                <option value="">Choose a rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reviewTitle">Review headline</label>
+              <input id="reviewTitle" name="title" type="text" maxlength="80" placeholder="Sum up your experience" required>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="reviewText">Your review</label>
+                <span id="characterCount">0 / 500</span>
+              </div>
+              <textarea id="reviewText" name="text" minlength="20" maxlength="500" rows="5" placeholder="What did you like or dislike? What should others know?" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="reviewPicture">Picture <span>(optional, JPG/PNG/WebP up to 2 MB)</span></label>
+              <input id="reviewPicture" name="picture" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+
+            <label class="checkbox-label" for="reviewRecommended">
+              <input id="reviewRecommended" name="recommended" type="checkbox" checked>
+              <span>I would recommend this to others</span>
+            </label>
+
+            <button class="button button-primary submit-button" id="reviewSubmit" type="submit">Post review</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">ABOUT REVIEW HOTSPOTS</p>
+          <h2>Feedback that helps people move forward.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Review Hotspots keeps reviews simple, readable, and useful. Filter by rating, compare experiences, and add your own perspective in just a minute.</p>
+          <p class="storage-note">This demo includes sample content. Things and reviews are shared through the site server when it is running; posting requires an account.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top">Review Hotspots</a>
+      <p>Real experiences. Clearer choices.</p>
+      <p>Copyright <span id="currentYear"></span> Review Hotspots</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
